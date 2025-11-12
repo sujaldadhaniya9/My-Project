@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users Management - HungerHub Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="enhanced-style.css">
+    <style>
+        body { margin: 0; padding: 0; }
+        .admin-wrapper { display: flex; min-height: 100vh; }
+        .admin-sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .admin-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .admin-sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            display: block;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #FF6B35;
+        }
+        .admin-sidebar .nav-link i { margin-right: 10px; width: 20px; }
+        @media (max-width: 768px) {
+            .admin-sidebar { width: 100%; position: relative; height: auto; }
+            .admin-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div class="text-center mb-4 px-3">
+                <h3 class="fw-bold" style="background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    <i class="fas fa-utensils"></i> HungerHub
+                </h3>
+                <p style="color: rgba(255,255,255,0.5); font-size: 14px;">Admin Panel</p>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="admin-orders.html" class="nav-link">
+                    <i class="fas fa-shopping-bag"></i> Orders
+                </a>
+                <a href="admin-restaurants.html" class="nav-link">
+                    <i class="fas fa-store"></i> Restaurants
+                </a>
+                <a href="admin-users.html" class="nav-link active">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="admin-reports.html" class="nav-link">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a>
+                <hr style="background-color: rgba(255,255,255,0.2); margin: 20px 15px;">
+                <a href="client-home.html" class="nav-link">
+                    <i class="fas fa-home"></i> View Website
+                </a>
+                <a href="#" class="nav-link" style="color: #E63946;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="fas fa-users text-danger"></i> Users Management
+                    </h2>
+                    <p class="text-muted mb-0">Manage customers and delivery partners</p>
+                </div>
+                <div>
+                    <button class="btn btn-outline-primary me-2">
+                        <i class="fas fa-download"></i> Export Users
+                    </button>
+                    <button class="btn btn-primary" style="background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%); border: none;">
+                        <i class="fas fa-user-plus"></i> Add User
+                    </button>
+                </div>
+            </div>
+
+            <!-- User Stats -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h3 class="fw-bold mb-1">2,450</h3>
+                            <p class="text-muted mb-0">Total Users</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <i class="fas fa-user-plus fa-3x text-success mb-3"></i>
+                            <h3 class="fw-bold mb-1">680</h3>
+                            <p class="text-muted mb-0">New This Month</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <i class="fas fa-user-check fa-3x text-info mb-3"></i>
+                            <h3 class="fw-bold mb-1">1,890</h3>
+                            <p class="text-muted mb-0">Active Users</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <i class="fas fa-motorcycle fa-3x text-warning mb-3"></i>
+                            <h3 class="fw-bold mb-1">125</h3>
+                            <p class="text-muted mb-0">Delivery Partners</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white">
+                                    <i class="fas fa-search text-danger"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="Search by name, email or phone...">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option selected>All Users</option>
+                                <option>Customers</option>
+                                <option>Delivery Partners</option>
+                                <option>Restaurant Owners</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select">
+                                <option selected>All Status</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                                <option>Blocked</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-list text-danger"></i> All Users
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead style="background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%); color: white;">
+                                <tr>
+                                    <th style="border: none;">User ID</th>
+                                    <th style="border: none;">Name</th>
+                                    <th style="border: none;">Contact</th>
+                                    <th style="border: none;">User Type</th>
+                                    <th style="border: none;">Join Date</th>
+                                    <th style="border: none;">Orders</th>
+                                    <th style="border: none;">Status</th>
+                                    <th style="border: none;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">#U0001</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" 
+                                                 style="width: 40px; height: 40px; font-size: 14px;">
+                                                JD
+                                            </div>
+                                            <strong>John Doe</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <small>
+                                            <i class="fas fa-envelope text-muted"></i> john@email.com<br>
+                                            <i class="fas fa-phone text-muted"></i> +91 98765 43210
+                                        </small>
+                                    </td>
+                                    <td><span class="badge bg-primary">Customer</span></td>
+                                    <td>2024-11-15</td>
+                                    <td class="text-center"><span class="badge bg-success">45</span></td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning me-1">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">#U0002</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-2" 
+                                                 style="width: 40px; height: 40px; font-size: 14px;">
+                                                JS
+                                            </div>
+                                            <strong>Jane Smith</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <small>
+                                            <i class="fas fa-envelope text-muted"></i> jane@email.com<br>
+                                            <i class="fas fa-phone text-muted"></i> +91 98765 43211
+                                        </small>
+                                    </td>
+                                    <td><span class="badge bg-warning">Delivery Partner</span></td>
+                                    <td>2024-10-20</td>
+                                    <td class="text-center"><span class="badge bg-success">120</span></td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning me-1">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">#U0003</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-2" 
+                                                 style="width: 40px; height: 40px; font-size: 14px;">
+                                                RJ
+                                            </div>
+                                            <strong>Robert Johnson</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <small>
+                                            <i class="fas fa-envelope text-muted"></i> robert@email.com<br>
+                                            <i class="fas fa-phone text-muted"></i> +91 98765 43212
+                                        </small>
+                                    </td>
+                                    <td><span class="badge bg-primary">Customer</span></td>
+                                    <td>2025-01-05</td>
+                                    <td class="text-center"><span class="badge bg-success">8</span></td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning me-1">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer bg-white">
+                    <nav>
+                        <ul class="pagination justify-content-center mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

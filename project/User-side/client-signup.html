@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - HungerHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="enhanced-style.css">
+    <style>
+        body {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .signup-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .signup-header {
+            background: white;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .signup-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .signup-header p {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+        .signup-body {
+            padding: 2.5rem;
+        }
+
+        .form-control {
+            padding: 0.875rem 1rem;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .input-group-text {
+            border: 2px solid #e9ecef;
+            border-right: none;
+            border-radius: 12px 0 0 12px;
+            background: white;
+        }
+
+        .input-group .form-control {
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            border: none;
+            padding: 0.875rem;
+            border-radius: 12px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+            color: white;
+        }
+
+        /* Essential for visible red error messages */
+        .invalid-feedback {
+            color: red !important;
+            display: none; /* Hidden by default, JavaScript will make it 'block' when there's an error */
+            font-size: 0.875em; /* Smaller font size for error messages */
+            margin-top: 0.25rem; /* Space above the error message */
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-header">
+            <h1>
+                <i class="fas fa-utensils"></i> HungerHub
+            </h1>
+            <p>Create your account to get started</p>
+        </div>
+
+        <div class="signup-body">
+            <form id="signupForm">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="firstName" class="form-label fw-bold text-dark">First Name</label>
+                        <input type="text" class="form-control" id="firstName" 
+                               placeholder="John" required>
+                        <div class="invalid-feedback" id="firstNameError"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="lastName" class="form-label fw-bold text-dark">Last Name</label>
+                        <input type="text" class="form-control" id="lastName" 
+                               placeholder="Doe" required>
+                        <div class="invalid-feedback" id="lastNameError"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="emailSignup" class="form-label fw-bold text-dark">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-envelope text-danger"></i>
+                        </span>
+                        <input type="email" class="form-control" id="emailSignup" 
+                               placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="invalid-feedback" id="emailSignupError"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="phone" class="form-label fw-bold text-dark">Phone Number</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-phone text-danger"></i>
+                        </span>
+                        <input type="tel" class="form-control" id="phone" 
+                               placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                    <div class="invalid-feedback" id="phoneError"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="passwordSignup" class="form-label fw-bold text-dark">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-lock text-danger"></i>
+                        </span>
+                        <input type="password" class="form-control" id="passwordSignup" 
+                               placeholder="Create a strong password" required>
+                    </div>
+                    <div class="invalid-feedback" id="passwordSignupError"></div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="confirmPassword" class="form-label fw-bold text-dark">Confirm Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-lock text-danger"></i>
+                        </span>
+                        <input type="password" class="form-control" id="confirmPassword" 
+                               placeholder="Re-enter your password" required>
+                    </div>
+                    <div class="invalid-feedback" id="confirmPasswordError"></div>
+                </div>
+                
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="terms" required>
+                    <label class="form-check-label text-dark" for="terms">
+                        I agree to the 
+                        <a href="#" class="text-decoration-none fw-semibold" style="color: #FF6B35;">Terms & Conditions</a> 
+                        and 
+                        <a href="#" class="text-decoration-none fw-semibold" style="color: #FF6B35;">Privacy Policy</a>
+                    </label>
+                    <div class="invalid-feedback" id="termsError"></div>
+                </div>
+                
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-signup btn-lg">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </div>
+            </form>
+            
+            <hr class="my-4">
+            
+            <p class="text-center mb-3">
+                Already have an account? 
+                <a href="client-login.html" class="fw-bold text-decoration-none" style="color: #FF6B35;">
+                    Sign In
+                </a>
+            </p>
+
+            <div class="text-center">
+                <a href="client-home.html" class="btn btn-link text-muted">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            let isValid = true;
+
+            // Clear previous errors by hiding them
+            document.querySelectorAll('.invalid-feedback').forEach(el => {
+                el.textContent = ''; // Clear existing text
+                el.style.display = 'none'; // Hide the element
+            });
+            
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const emailSignup = document.getElementById('emailSignup').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const passwordSignup = document.getElementById('passwordSignup').value.trim();
+            const confirmPassword = document.getElementById('confirmPassword').value.trim();
+            const termsChecked = document.getElementById('terms').checked;
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phoneRegex = /^\+?\d{10,15}$/; // Allows optional '+' and 10-15 digits
+
+            // First Name Validation
+            if (firstName === "") {
+                document.getElementById('firstNameError').textContent = 'First Name is required.';
+                document.getElementById('firstNameError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Last Name Validation
+            if (lastName === "") {
+                document.getElementById('lastNameError').textContent = 'Last Name is required.';
+                document.getElementById('lastNameError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Email Validation
+            if (emailSignup === "") {
+                document.getElementById('emailSignupError').textContent = 'Email address is required.';
+                document.getElementById('emailSignupError').style.display = 'block';
+                isValid = false;
+            } else if (!emailRegex.test(emailSignup)) {
+                // More specific email error message as per the image example
+                if (emailSignup.indexOf('@') === -1) {
+                    document.getElementById('emailSignupError').textContent = `Please include an '@' in the email address. '${emailSignup}' is missing an '@'.`;
+                } else if (emailSignup.endsWith('@')) {
+                    document.getElementById('emailSignupError').textContent = `Please enter a part after '@'. '${emailSignup}' is incomplete.`;
+                } else {
+                    document.getElementById('emailSignupError').textContent = 'Please enter a valid email address.';
+                }
+                document.getElementById('emailSignupError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Phone Number Validation
+            if (phone === "") {
+                document.getElementById('phoneError').textContent = 'Phone number is required.';
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            } else if (!phoneRegex.test(phone.replace(/\s/g, ''))) { // Remove spaces for validation
+                document.getElementById('phoneError').textContent = 'Please enter a valid phone number (10-15 digits, optional +).';
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Password Validation
+            if (passwordSignup === "") {
+                document.getElementById('passwordSignupError').textContent = 'Password is required.';
+                document.getElementById('passwordSignupError').style.display = 'block';
+                isValid = false;
+            } else if (passwordSignup.length < 6) {
+                document.getElementById('passwordSignupError').textContent = 'Password must be at least 6 characters.';
+                document.getElementById('passwordSignupError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Confirm Password Validation
+            if (confirmPassword === "") {
+                document.getElementById('confirmPasswordError').textContent = 'Confirm Password is required.';
+                document.getElementById('confirmPasswordError').style.display = 'block';
+                isValid = false;
+            } else if (passwordSignup !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'Passwords do not match.';
+                document.getElementById('confirmPasswordError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Terms & Conditions Validation
+            if (!termsChecked) {
+                document.getElementById('termsError').textContent = 'You must agree to the Terms & Conditions.';
+                document.getElementById('termsError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('Account successfully created! (Simulated)');
+                // If valid, you would normally submit the form via AJAX or allow the default action
+                // this.submit(); // Uncomment to allow submission to the server
+            }
+        });
+    </script>
+</body>
+</html>

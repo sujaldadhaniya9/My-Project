@@ -1,0 +1,48 @@
+/* body {
+    font-family: Arial, sans-serif;
+}
+.navbar-brand {
+    font-weight: bold;
+}
+header {
+    background-color: #f8f9fa;
+}
+.card {
+    margin-bottom: 20px;
+}
+     */
+
+
+     :root {
+--primary-color: #FF6B35;
+--secondary-color: #F7931E;
+--success-color: #4CAF50;
+--danger-color: #E63946;
+--warning-color: #FFC107;
+--info-color: #2196F3;
+--dark-color: #2C3E50;
+--light-color: #F8F9FA;
+--text-dark: #212529;
+--text-light: #6C757D;
+--white: #FFFFFF;
+--gradient-primary: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+--gradient-dark: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+--shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+--shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+--shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+--shadow-xl: 0 12px 32px rgba(0,0,0,0.18);
+--transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: var(--light-color);
+color: var(--text-dark);
+line-height: 1.6;
+overflow-x: hidden;
+}
+
